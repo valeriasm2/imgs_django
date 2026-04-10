@@ -1,0 +1,20 @@
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+
+# Virtualenvs
+/env/
+/venv/
+.venv/
+
+# Django / media / static
+/static/*
+/media/*
+
+# Local secrets & DB
+.env
+db.sqlite3
+
+# Tests / coverage
+.coverage

@@ -1,7 +1,8 @@
-# admin.py
 from django.contrib import admin
-from .models import Llibre, Imatge, Usuari
+from django.contrib.auth.admin import UserAdmin
 from django.utils.html import format_html
+
+from .models import Imatge, Llibre, Usuari
 
 class ImatgeInline(admin.TabularInline):
     model = Imatge
@@ -34,5 +35,14 @@ class LlibreAdmin(admin.ModelAdmin):
         return "No hi ha imatges"
     galeria.short_description = 'Galeria'
 
+class UsuariAdmin(UserAdmin):
+    fieldsets = UserAdmin.fieldsets + (
+            ("Altres dades (API auth)", {
+                'fields': ('auth_token',),
+            }),
+    )
+    readonly_fields = ("auth_token",)
+
+
 admin.site.register(Llibre, LlibreAdmin)
-admin.site.register(Usuari)
+admin.site.register(Usuari, UsuariAdmin)
